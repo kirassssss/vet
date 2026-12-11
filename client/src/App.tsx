@@ -1,8 +1,10 @@
+import { useState } from "react";
 import { AnimalCard } from "./components/AnimalCard";
+import { AddAnimalForm } from "./components/AddAnimalForm";
 import type { Animal } from "./types";
 import "./App.css";
 
-const animals: Animal[] = [
+const initialAnimals: Animal[] = [
   {
     type: "Домашние животные",
     id: 101,
@@ -58,8 +60,13 @@ const animals: Animal[] = [
 ];
 
 export default function App() {
+  const [animals, setAnimals] = useState<Animal[]>(initialAnimals);
+  function handleAdd(newAnimal: Animal) {
+    setAnimals((prev) => [...prev, newAnimal]);
+  }
   return (
     <main className="catalog">
+      <AddAnimalForm onAdd={handleAdd} />
       {animals.map((animal) => (
         <AnimalCard key={animal.id} animal={animal} />
       ))}

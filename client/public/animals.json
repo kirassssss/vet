@@ -1,0 +1,33 @@
+[
+  {
+    "type": "Домашние животные",
+    "id": 101,
+    "species": "Кот",
+    "name": "Кокос",
+    "age": 3,
+    "gender": "M",
+    "procedureTotal": 4,
+    "procedureRemained": 4
+  },
+  {
+    "type": "Скот",
+    "id": 102,
+    "species": "Корова",
+    "tag": "BY-4920",
+    "age": 4,
+    "gender": "F",
+    "procedureTotal": 2,
+    "procedureRemained": 2
+  },
+  {
+    "type": "Экзотические животные",
+    "id": 103,
+    "species": "Паук",
+    "name": "Питер",
+    "age": 1,
+    "gender": "M",
+    "procedureTotal": 1,
+    "procedureRemained": 1,
+    "temperature": 26
+  }
+]

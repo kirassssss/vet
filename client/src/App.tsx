@@ -1,75 +1,49 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { api } from "./api/ApiClient";
 import { AnimalCard } from "./components/AnimalCard";
 import { AddAnimalForm } from "./components/AddAnimalForm";
 import type { Animal } from "./types";
 import "./App.css";
 
-const initialAnimals: Animal[] = [
-  {
-    type: "Домашние животные",
-    id: 101,
-    species: "Кот",
-    name: "Кокос",
-    age: 3,
-    gender: "M",
-    procedureTotal: 4,
-    procedureRemained: 4,
-  },
-  {
-    type: "Скот",
-    id: 102,
-    species: "Корова",
-    tag: "BY-4920",
-    age: 4,
-    gender: "F",
-    procedureTotal: 2,
-    procedureRemained: 2,
-  },
-  {
-    type: "Экзотические животные",
-    id: 103,
-    species: "Паук",
-    name: "Питер",
-    age: 1,
-    gender: "M",
-    procedureTotal: 1,
-    procedureRemained: 1,
-    temperature: 26,
-  },
-  {
-    type: "Домашние животные",
-    id: 104,
-    species: "Собака",
-    name: "Стрелка",
-    age: 6,
-    gender: "F",
-    procedureTotal: 5,
-    procedureRemained: 5,
-  },
-  {
-    type: "Экзотические животные",
-    id: 105,
-    species: "Черепаха",
-    name: "Донателло",
-    age: 17,
-    gender: "M",
-    procedureTotal: 2,
-    procedureRemained: 2,
-    temperature: 28,
-  },
-];
-
 export default function App() {
-  const [animals, setAnimals] = useState<Animal[]>(initialAnimals);
+  const [animals, setAnimals] = useState<Animal[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setLoading(true);
+
+    api
+      .get<Animal[]>("/animals.json", controller.signal)
+      .then((result) => {
+        setAnimals(result);
+        setLoading(false);
+      })
+      .catch((e: unknown) => {
+        if (controller.signal.aborted) return;
+        setError(e instanceof Error ? e.message : "Неизвестная ошибка");
+        setLoading(false);
+      });
+
+    return () => controller.abort();
+  }, []);
+
   function handleAdd(newAnimal: Animal) {
     setAnimals((prev) => [...prev, newAnimal]);
   }
+
+  if (loading) return <p>Загрузка...</p>;
+  if (error) return <p>Ошибка: {error}</p>;
+
   return (
     <main className="catalog">
       <AddAnimalForm onAdd={handleAdd} />
-      {animals.map((animal) => (
-        <AnimalCard key={animal.id} animal={animal} />
-      ))}
+      {animals.length === 0 ? (
+        <p>Каталог пуст</p>
+      ) : (
+        animals.map((animal) => <AnimalCard key={animal.id} animal={animal} />)
+      )}
     </main>
   );
 }

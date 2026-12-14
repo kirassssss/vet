@@ -13,3 +13,19 @@ std::string Pet::describe() const {
 		", пол: " + std::string(1, gender_) +
 		" (осталось " + std::to_string(procedureRemained_) + " из " + std::to_string(procedureTotal_) + " процедур)";
 }
+
+bool operator==(const Pet& a, const Pet& b) {
+    return a.species() == b.species()
+        && a.name() == b.name()
+        && a.age() == b.age();
+}
+
+std::strong_ordering operator<=>(const Pet& a, const Pet& b) {
+    if (auto cmp = a.species() <=> b.species(); cmp != 0) return cmp;
+    if (auto cmp = a.name() <=> b.name(); cmp != 0) return cmp;
+    return a.age() <=> b.age();
+}
+
+std::ostream& operator<<(std::ostream& out, const Pet& pet) {
+    return out << pet.species() << " «" << pet.name() << "» (" << pet.age() << " лет)";
+}

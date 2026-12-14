@@ -1,5 +1,7 @@
 #pragma once
 #include "animal.h"
+#include <compare>
+#include <ostream>
 
 class Pet final : public Animal {
 public:
@@ -12,3 +14,8 @@ public:
 private:
 	std::string name_;
 };
+
+bool operator==(const Pet& a, const Pet& b);
+std::strong_ordering operator<=>(const Pet& a, const Pet& b);
+std::ostream& operator<<(std::ostream& out, const Pet& pet);
+

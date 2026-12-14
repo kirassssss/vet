@@ -1,7 +1,7 @@
 #pragma once
 #include "i_animal_repository.h"
+#include "vet_error.h"
 #include <memory>
-#include <stdexcept>
 #include <string>
 #include <utility>
 #include <vector>
@@ -20,14 +20,21 @@ public:
 
     const Animal& get(int id) const {
         const auto* animal = repo_.findById(id);
-        if (!animal) throw std::runtime_error("Не найдено животное с ID: " + std::to_string(id));
+        if (!animal) throw NotFoundError(id);
         return *animal;
     }
 
     Animal& getMutable(int id) {
         auto* animal = repo_.findById(id);
-        if (!animal) throw std::runtime_error("Не найдено животное с ID: " + std::to_string(id));
+        if (!animal) throw NotFoundError(id);
         return *animal;
+    }
+
+    void performProcedure(int id) {
+        auto& animal = getMutable(id);
+        if (!animal.makeProcedure()) {
+            throw ConflictError("Не осталось назначенных процедур для ID: " + std::to_string(id));
+        }
     }
 
     bool remove(int id) {

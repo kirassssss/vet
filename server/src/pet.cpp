@@ -5,7 +5,7 @@
 Pet::Pet(int id, std::string species, std::string name, int age, char gender, int procedure)
 	: Animal(id, std::move(species), age, gender, procedure),
 	name_(std::move(name)) {
-	if (name_.empty()) throw std::invalid_argument("Кличка питомца не задана");
+	if (name_.empty()) throw std::invalid_argument("Кличка питомца не задан");
 }
 
 std::string Pet::describe() const {

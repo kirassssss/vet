@@ -6,15 +6,13 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 include(FetchContent)
 
-set(GH "https://github.com")
-
 FetchContent_Declare(httplib
-    URL "${GH}/yhirose/cpp-httplib/archive/refs/tags/v0.18.3.zip"
+    URL "https://github.com/yhirose/cpp-httplib/archive/refs/tags/v0.18.3.zip"
     DOWNLOAD_EXTRACT_TIMESTAMP TRUE
 )
 
 FetchContent_Declare(json
-    URL "${GH}/nlohmann/json/releases/download/v3.12.0/json.tar.xz"
+    URL "https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz"
     DOWNLOAD_EXTRACT_TIMESTAMP TRUE
 )
 

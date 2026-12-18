@@ -11,7 +11,10 @@
 #include <iostream>
 #include <memory>
 #include <string>
+#ifdef _WIN32
 #include <windows.h>
+#endif
+#include <cstdlib>
 
 void seed(VetService& service) {
     service.add(std::make_unique<Pet>(101, "Кот", "Кокос", 3, 'M', 4));
@@ -30,13 +33,25 @@ void send_error(httplib::Response& res, int status,
 }
 
 int main() {
-    SetConsoleOutputCP(CP_UTF8);
+    #ifdef _WIN32
+        SetConsoleOutputCP(CP_UTF8);
+    #endif
 
     InMemoryAnimalRepository repo;
     VetService service(repo);
     seed(service);
 
     httplib::Server server;
+
+    server.set_default_headers({
+        { "Access-Control-Allow-Origin", "*" },
+        { "Access-Control-Allow-Headers", "Content-Type" },
+        { "Access-Control-Allow-Methods", "GET, POST, PATCH, DELETE, OPTIONS" },
+    });
+
+    server.Options(R"(/api/.*)", [](const httplib::Request&, httplib::Response& res) {
+        res.status = 204;
+    });
 
     server.set_exception_handler(
         [](const httplib::Request&, httplib::Response& res, std::exception_ptr ep) {
@@ -76,6 +91,11 @@ int main() {
             res.set_content(body.dump(), "application/json; charset=utf-8");
         });
 
-    std::cout << "http://127.0.0";
-    server.listen("127.0.0.1", 8080);
+    int port = 8080;
+    if (const char* env_port = std::getenv("PORT")) {
+        port = std::stoi(env_port);
+    }
+
+    std::cout << port << '\n';
+    server.listen("0.0.0.0", port);
 }

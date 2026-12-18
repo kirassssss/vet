@@ -10,7 +10,7 @@ WORKDIR /app
 COPY . .
 
 RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && \
-    cmake --build build --config Release -j
+    cmake --build build --config Release -j 2
 
 FROM ubuntu:24.04
 WORKDIR /app

@@ -29,5 +29,8 @@ add_executable(vet_app
     src/dto.cpp
 )
 
-target_link_libraries(vet_app PRIVATE httplib::httplib nlohmann_json::nlohmann_json ws2_32)
+target_link_libraries(vet_app PRIVATE httplib::httplib nlohmann_json::nlohmann_json)
+if(WIN32)
+    target_link_libraries(vet_app PRIVATE ws2_32)
+endif()
 target_compile_features(vet_app PRIVATE cxx_std_20)
